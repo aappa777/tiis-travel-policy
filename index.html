@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>東宜差旅自動填單助手 — 隱私權政策</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 56px;
+      background: #eef4f4;
+      color: #162a2c;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+      line-height: 1.7;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #d2e2e2;
+      border-radius: 14px;
+      padding: 28px 32px;
+      box-shadow: 0 2px 14px rgba(15, 45, 45, 0.06);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      color: #134e4e;
+    }
+    .meta {
+      margin: 0 0 20px;
+      font-size: 13px;
+      color: #537072;
+      border-bottom: 1px solid #dce9e9;
+      padding-bottom: 12px;
+    }
+    h2 {
+      margin: 22px 0 8px;
+      font-size: 17px;
+      color: #0f766e;
+    }
+    ul {
+      margin: 6px 0 12px;
+      padding-left: 22px;
+    }
+    li { margin-bottom: 5px; }
+    .highlight {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 14px;
+      color: #134e4e;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>東宜差旅自動填單助手 — 隱私權政策</h1>
+    <p class="meta">最後更新日期：2026-12-26｜開發與維護者：黃智賢｜適用產品：Chrome 擴充功能「東宜差旅自動填單助手」</p>
+
+    <p class="highlight">
+      本擴充功能僅供授權使用者於東宜差旅系統（<code>user.tiis.com.tw</code>）自動化試算與填寫差旅行程。
+      <strong>個人住家地址與含住家之行程距離僅儲存於使用者本機瀏覽器，絕不上傳、不共享，亦絕不販售任何資料。</strong>
+    </p>
+
+    <h2>一、蒐集與處理的資料類型</h2>
+    <ul>
+      <li><strong>員工編號（識別碼）</strong>：自動讀取差旅網頁（<code>TDA01.aspx</code> / <code>TDA05.aspx</code>）上顯示的員工編號，用於向管理員後端（Google Apps Script / Google Sheets）驗證授權狀態、計算個人每月 API 配額，以及標記共享營業據點別名的提供者。</li>
+      <li><strong>匿名裝置識別碼（UUID）</strong>：擴充功能於本機隨機產生的匿名 ID，僅供後端稽核紀錄參考，不包含姓名、電腦名稱、IP 或硬體序號。</li>
+      <li><strong>營業據點名稱與路線距離查詢</strong>：僅在試算差旅里程時，將起點與終點查詢字串傳送至授權代理後端以計算距離。若該路段屬於公開之營業據點間（B2B）路線，結果會匿名快取於共享路線表以節省全體查詢額度。</li>
+      <li><strong>僅存本機、絕不上傳的資料</strong>：使用者自行填寫的「住家地址」、「回程名稱（如家裡／住家）」、任何包含住家的距離快取、個人月曆狀態標記（候傳、加班、休假）及介面偏好設定，皆只存於本機 <code>chrome.storage.local</code>。</li>
+    </ul>
+
+    <h2>二、資料使用方式與第三方服務</h2>
+    <ul>
+      <li>本擴充功能透過管理員部署之 <strong>Google Apps Script 網頁應用程式</strong> 代理呼叫 <strong>Google Maps Platform（Routes API / Places API (New)）</strong>，以計算合法道路里程與門市定位。</li>
+      <li>涉及「家裡／住家」之個人路段進行代理距離計算時，<strong>不會寫入共享路線表</strong>，且後端稽核紀錄會自動遮蔽為 <code>[個人住家]</code>。</li>
+      <li>本擴充功能<strong>不使用廣告追蹤、分析工具或任何第三方行銷 SDK</strong>，亦不將使用者資料販售或移轉予無關之第三方。</li>
+      <li>本擴充功能<strong>不下載或執行遠端程式碼（JavaScript / WASM）</strong>，所有功能邏輯皆封裝於安裝套件中。</li>
+    </ul>
+
+    <h2>三、權限用途說明</h2>
+    <ul>
+      <li><code>storage</code>：於使用者本機儲存設定、住家地址、地點別名、距離快取與授權狀態快取。</li>
+      <li><code>tabs</code>：管理同一分頁中 ASP.NET 表單送出後的自動化狀態機恢復與選項頁開啟。</li>
+      <li><code>https://user.tiis.com.tw/*</code>（與 HTTP）：僅於差旅申請頁（<code>TDA01.aspx</code>）與月表頁（<code>TDA05.aspx</code>）注入自動化輔助面板。</li>
+      <li><code>https://script.google.com/*</code>、<code>https://script.googleusercontent.com/*</code>：與授權代理後端通訊，進行員工編號授權驗證、額度查詢、距離代理計算與 B2B 共享別名／快取同步。</li>
+    </ul>
+
+    <h2>四、資料保存與刪除</h2>
+    <ul>
+      <li>本機資料可隨時於擴充功能設定頁清空快取，或移除擴充功能即可完全刪除本機所有資料。</li>
+      <li>若授權使用者欲查詢或請求刪除雲端後端之員工編號授權紀錄，請聯絡維護者 <strong>黃智賢</strong>，將於確認身分後協助處理。</li>
+    </ul>
+
+    <h2>五、聯絡方式</h2>
+    <p>若對本隱私權政策有任何疑問，請聯絡開發者 <strong>黃智賢</strong>。</p>
+  </main>
+</body>
+</html>
