@@ -68,7 +68,7 @@
 
     <h2>一、蒐集與處理的資料類型</h2>
     <ul>
-      <li><strong>員工編號（識別碼）</strong>：自動讀取差旅網頁（<code>TDA01.aspx</code> / <code>TDA05.aspx</code>）上顯示的員工編號，用於向管理員後端（Google Apps Script / Google Sheets）驗證授權狀態、計算個人每月 API 配額，以及標記共享營業據點別名的提供者。</li>
+      <li><strong>員工編號（識別碼）</strong>：自動讀取差旅網頁（<code>TDA01.aspx</code> / <code>TDA05.aspx</code>）上顯示的員工編號，用於向管理員後端（Cloudflare Workers + D1 或 Google Apps Script）驗證授權狀態、計算個人每月 API 配額，以及標記共享營業據點別名的提供者。</li>
       <li><strong>匿名裝置識別碼（UUID）</strong>：擴充功能於本機隨機產生的匿名 ID，僅供後端稽核紀錄參考，不包含姓名、電腦名稱、IP 或硬體序號。</li>
       <li><strong>營業據點名稱與路線距離查詢</strong>：僅在試算差旅里程時，將起點與終點查詢字串傳送至授權代理後端以計算距離。若該路段屬於公開之營業據點間（B2B）路線，結果會匿名快取於共享路線表以節省全體查詢額度。</li>
       <li><strong>僅存本機、絕不上傳的資料</strong>：使用者自行填寫的「住家地址」、「回程名稱（如家裡／住家）」、任何包含住家的距離快取、個人月曆狀態標記（候傳、加班、休假）及介面偏好設定，皆只存於本機 <code>chrome.storage.local</code>。</li>
@@ -85,7 +85,6 @@
     <h2>三、權限用途說明</h2>
     <ul>
       <li><code>storage</code>：於使用者本機儲存設定、住家地址、地點別名、距離快取與授權狀態快取。</li>
-      <li><code>tabs</code>：管理同一分頁中 ASP.NET 表單送出後的自動化狀態機恢復與選項頁開啟。</li>
       <li><code>https://user.tiis.com.tw/*</code>（與 HTTP）：僅於差旅申請頁（<code>TDA01.aspx</code>）與月表頁（<code>TDA05.aspx</code>）注入自動化輔助面板。</li>
       <li>授權代理後端網域（如 <code>*.workers.dev</code> 或 <code>script.google.com</code>）：與授權代理後端通訊，進行員工編號授權驗證、額度查詢、距離代理計算與 B2B 共享別名／快取同步。</li>
     </ul>
