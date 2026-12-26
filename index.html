@@ -63,21 +63,21 @@
 
     <p class="highlight">
       本擴充功能僅供授權使用者於東宜差旅系統（<code>user.tiis.com.tw</code>）自動化試算與填寫差旅行程。
-      <strong>個人住家地址與含住家之行程距離僅儲存於使用者本機瀏覽器，絕不上傳、不共享，亦絕不販售任何資料。</strong>
+      <strong>個人住家地址、月曆進度與標記皆嚴格依「員工編號」私密隔離儲存（支援本人跨電腦同步），絕不與其他使用者共享，亦絕不販售任何資料。</strong>
     </p>
 
     <h2>一、蒐集與處理的資料類型</h2>
     <ul>
-      <li><strong>員工編號（識別碼）</strong>：自動讀取差旅網頁（<code>TDA01.aspx</code> / <code>TDA05.aspx</code>）上顯示的員工編號，用於向管理員後端（Cloudflare Workers + D1 或 Google Apps Script）驗證授權狀態、計算個人每月 API 配額，以及標記共享營業據點別名的提供者。</li>
+      <li><strong>員工編號（識別碼）</strong>：自動讀取差旅網頁（<code>TDA01.aspx</code> / <code>TDA05.aspx</code>）上顯示的員工編號，用於向管理員後端（Cloudflare Workers + D1）驗證授權狀態、計算個人每月 API 配額、隔離並同步個人專屬暫存狀態，以及標記共享營業據點別名的提供者。</li>
       <li><strong>匿名裝置識別碼（UUID）</strong>：擴充功能於本機隨機產生的匿名 ID，僅供後端稽核紀錄參考，不包含姓名、電腦名稱、IP 或硬體序號。</li>
-      <li><strong>營業據點名稱與路線距離查詢</strong>：僅在試算差旅里程時，將起點與終點查詢字串傳送至授權代理後端以計算距離。若該路段屬於公開之營業據點間（B2B）路線，結果會匿名快取於共享路線表以節省全體查詢額度。</li>
-      <li><strong>僅存本機、絕不上傳的資料</strong>：使用者自行填寫的「住家地址」、「回程名稱（如家裡／住家）」、任何包含住家的距離快取、個人月曆狀態標記（候傳、加班、休假）及介面偏好設定，皆只存於本機 <code>chrome.storage.local</code>。</li>
+      <li><strong>個人跨裝置同步資料（嚴格依員工編號私密隔離）</strong>：為避免共用瀏覽器時不同員工彼此混淆並支援本人跨電腦同步，使用者之住家地址、個人差旅偏好設定（車種、停車緩衝等）、批次月曆進度與個人標記（候傳、加班、休假）會存於雲端資料庫中該員工編號之專屬紀錄，<strong>絕不公開或共享予其他使用者</strong>。</li>
+      <li><strong>營業據點名稱與路線距離查詢</strong>：僅在試算差旅里程時，將起點與終點查詢字串傳送至授權代理後端以計算距離。若該路段屬於公開之營業據點間（B2B）路線，結果會快取於共享路線表以節省全體查詢額度。</li>
     </ul>
 
     <h2>二、資料使用方式與第三方服務</h2>
     <ul>
-      <li>本擴充功能透過管理員部署之 <strong>Cloudflare Workers + D1（或 Google Apps Script）安全代理伺服器</strong> 呼叫 <strong>Google Maps Platform（Routes API / Places API (New)）</strong>，以計算合法道路里程與門市定位。</li>
-      <li>涉及「家裡／住家」之個人路段進行代理距離計算時，<strong>不會寫入共享路線表</strong>，且後端稽核紀錄會自動遮蔽為 <code>[個人住家]</code>。</li>
+      <li>本擴充功能透過管理員部署之 <strong>Cloudflare Workers + D1 安全代理伺服器</strong> 呼叫 <strong>Google Maps Platform（Routes API / Places API (New)）</strong>，以計算合法道路里程與門市定位。</li>
+      <li>涉及「家裡／住家」之個人路段進行代理距離計算時，<strong>絕不會寫入共享路線表</strong>，且後端稽核紀錄會自動遮蔽為 <code>[個人住家]</code>。</li>
       <li>本擴充功能<strong>不使用廣告追蹤、分析工具或任何第三方行銷 SDK</strong>，亦不將使用者資料販售或移轉予無關之第三方。</li>
       <li>本擴充功能<strong>不下載或執行遠端程式碼（JavaScript / WASM）</strong>，所有功能邏輯皆封裝於安裝套件中。</li>
     </ul>
