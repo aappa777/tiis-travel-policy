@@ -76,7 +76,7 @@
 
     <h2>二、資料使用方式與第三方服務</h2>
     <ul>
-      <li>本擴充功能透過管理員部署之 <strong>Google Apps Script 網頁應用程式</strong> 代理呼叫 <strong>Google Maps Platform（Routes API / Places API (New)）</strong>，以計算合法道路里程與門市定位。</li>
+      <li>本擴充功能透過管理員部署之 <strong>Cloudflare Workers + D1（或 Google Apps Script）安全代理伺服器</strong> 呼叫 <strong>Google Maps Platform（Routes API / Places API (New)）</strong>，以計算合法道路里程與門市定位。</li>
       <li>涉及「家裡／住家」之個人路段進行代理距離計算時，<strong>不會寫入共享路線表</strong>，且後端稽核紀錄會自動遮蔽為 <code>[個人住家]</code>。</li>
       <li>本擴充功能<strong>不使用廣告追蹤、分析工具或任何第三方行銷 SDK</strong>，亦不將使用者資料販售或移轉予無關之第三方。</li>
       <li>本擴充功能<strong>不下載或執行遠端程式碼（JavaScript / WASM）</strong>，所有功能邏輯皆封裝於安裝套件中。</li>
@@ -87,7 +87,7 @@
       <li><code>storage</code>：於使用者本機儲存設定、住家地址、地點別名、距離快取與授權狀態快取。</li>
       <li><code>tabs</code>：管理同一分頁中 ASP.NET 表單送出後的自動化狀態機恢復與選項頁開啟。</li>
       <li><code>https://user.tiis.com.tw/*</code>（與 HTTP）：僅於差旅申請頁（<code>TDA01.aspx</code>）與月表頁（<code>TDA05.aspx</code>）注入自動化輔助面板。</li>
-      <li><code>https://script.google.com/*</code>、<code>https://script.googleusercontent.com/*</code>：與授權代理後端通訊，進行員工編號授權驗證、額度查詢、距離代理計算與 B2B 共享別名／快取同步。</li>
+      <li>授權代理後端網域（如 <code>*.workers.dev</code> 或 <code>script.google.com</code>）：與授權代理後端通訊，進行員工編號授權驗證、額度查詢、距離代理計算與 B2B 共享別名／快取同步。</li>
     </ul>
 
     <h2>四、資料保存與刪除</h2>
